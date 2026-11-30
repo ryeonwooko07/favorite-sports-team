@@ -1,0 +1,206 @@
+/* ===== 전체 기본 설정 ===== */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  /* 야간 경기장 느낌의 세련된 다크 네이비 배경 */
+  background: linear-gradient(135deg, #0b1120 0%, #162032 100%);
+  color: #f1f5f9;
+  font-family: 'Noto Sans KR', sans-serif;
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+.container {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 48px 20px;
+}
+
+/* ===== 상단 헤더 및 메뉴 ===== */
+.main-header {
+  text-align: center;
+  margin-bottom: 48px;
+}
+
+.main-header h1 {
+  font-size: 2.3rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  margin-bottom: 10px;
+  color: #ffffff;
+}
+
+.main-header p {
+  color: #94a3b8;
+  font-weight: 300;
+  margin-bottom: 24px;
+}
+
+.team-nav ul {
+  list-style: none;
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.team-nav a {
+  text-decoration: none;
+  color: #e2e8f0;
+  background-color: rgba(255, 255, 255, 0.08);
+  padding: 8px 18px;
+  border-radius: 999px;
+  font-size: 0.9rem;
+  transition: background-color 0.25s, transform 0.25s;
+}
+
+.team-nav a:hover {
+  background-color: rgba(255, 255, 255, 0.2);
+  transform: translateY(-2px);
+}
+
+/* ===== 팀 소개 카드 공통 스타일 ===== */
+.team-card {
+  display: flex;
+  gap: 28px;
+  align-items: center;
+  background-color: rgba(30, 41, 59, 0.85);
+  border-radius: 18px;
+  padding: 28px;
+  margin-bottom: 32px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.team-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 36px rgba(0, 0, 0, 0.45);
+}
+
+.img-box {
+  flex: 0 0 260px;
+  height: 200px;
+  border-radius: 12px;
+  overflow: hidden;
+  background-color: #0f172a;
+}
+
+.team-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+.team-info {
+  flex: 1;
+}
+
+.sport-badge {
+  display: inline-block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 6px;
+  margin-bottom: 10px;
+  letter-spacing: 0.5px;
+}
+
+.team-info h2 {
+  font-size: 1.6rem;
+  margin-bottom: 6px;
+  color: #ffffff;
+}
+
+.member-name {
+  font-size: 0.85rem;
+  color: #94a3b8;
+  margin-bottom: 14px;
+}
+
+.team-desc {
+  color: #cbd5e1;
+  font-weight: 300;
+  margin-bottom: 20px;
+  white-space: pre-line;
+}
+
+.yt-btn {
+  display: inline-block;
+  text-decoration: none;
+  color: #ffffff;
+  font-size: 0.9rem;
+  font-weight: 500;
+  padding: 10px 20px;
+  border-radius: 8px;
+  transition: opacity 0.25s, transform 0.25s;
+}
+
+.yt-btn:hover {
+  opacity: 0.9;
+  transform: scale(1.03);
+}
+
+/* ===== [구역 1] 첼시 FC 포인트 색상 (로열 블루) ===== */
+.chelsea {
+  border-left: 6px solid #034694;
+}
+.chelsea .sport-badge {
+  background-color: rgba(3, 70, 148, 0.35);
+  color: #60a5fa;
+}
+.chelsea .yt-btn {
+  background-color: #034694;
+}
+
+/* ===== [구역 2] LG 트윈스 포인트 색상 (레드) ===== */
+.lg {
+  border-left: 6px solid #c30452;
+}
+.lg .sport-badge {
+  background-color: rgba(195, 4, 82, 0.3);
+  color: #fb7185;
+}
+.lg .yt-btn {
+  background-color: #c30452;
+}
+
+/* ===== [구역 3] 메르세데스 F1 포인트 색상 (페트로나스 민트) ===== */
+.mercedes {
+  border-left: 6px solid #00d2be;
+}
+.mercedes .sport-badge {
+  background-color: rgba(0, 210, 190, 0.2);
+  color: #2dd4bf;
+}
+.mercedes .yt-btn {
+  background-color: #00a19b;
+}
+
+/* ===== 하단 푸터 ===== */
+.main-footer {
+  text-align: center;
+  margin-top: 48px;
+  padding-top: 24px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  color: #64748b;
+  font-size: 0.85rem;
+}
+
+/* ===== 모바일 화면 대응 (반응형) ===== */
+@media (max-width: 700px) {
+  .team-card {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .img-box {
+    flex: none;
+    width: 100%;
+    height: 220px;
+  }
+}
