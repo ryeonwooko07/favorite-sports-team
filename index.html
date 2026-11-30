@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>우리가 사랑하는 스포츠 팀</title>
+  <!-- 구글 폰트(Noto Sans KR) 적용 -->
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;500;700&display=swap" rel="stylesheet">
+  <!-- CSS 파일 연결 (index.html과 같은 위치에 있어야 적용됨) -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+
+    <!-- 상단 헤더 영역 -->
+    <header class="main-header">
+      <h1>OUR FAVORITE SPORTS TEAMS</h1>
+      <p>조원 3명이 각자 열렬히 응원하는 스포츠 팀을 소개하는 미니홈피입니다.</p>
+      <nav class="team-nav">
+        <ul>
+          <li><a href="#chelsea">Chelsea FC</a></li>
+          <li><a href="#lg-twins">LG Twins</a></li>
+          <li><a href="#mercedes-f1">Mercedes-AMG F1</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <main>
+
+      <!-- ================================================== -->
+      <!-- [구역 1] 고연우 담당: 축구 구단 첼시 (Chelsea FC)   -->
+      <!-- ================================================== -->
+      <section id="chelsea" class="team-card chelsea">
+        <div class="img-box">
+          <!-- 업로드한 이미지 파일명과 확장자(.jpg, .png 등)를 정확히 맞춰주세요 -->
+          <img src="chelsea.jpg" alt="첼시 FC 이미지" class="team-img">
+        </div>
+        <div class="team-info">
+          <span class="sport-badge">FOOTBALL · PREMIER LEAGUE</span>
+          <h2>첼시 FC (Chelsea FC)</h2>
+          <p class="member-name">작성자: 고연우</p>
+          <p class="team-desc">
+            <!-- 여기에 첼시 소개 및 응원하게 된 계기/에피소드를 작성하세요 -->
+            구단 소개와 좋아하는 이유를 이곳에 작성할 예정입니다.
+          </p>
+          <!-- href 안에 첼시 하이라이트 유튜브 주소를 넣어주세요 -->
+          <a href="https://www.youtube.com/" target="_blank" class="yt-btn">
+            하이라이트 보러가기
+          </a>
+        </div>
+      </section>
+
+
+
+      <!-- ================================================== -->
+      <!-- [구역 2] 김성은 담당: 야구 구단 LG 트윈스           -->
+      <!-- ================================================== -->
+      <section id="lg-twins" class="team-card lg">
+        <div class="img-box">
+          <!-- 업로드한 이미지 파일명과 확장자(.jpg, .png 등)를 정확히 맞춰주세요 -->
+          <img src="lg.jpg" alt="LG 트윈스 이미지" class="team-img">
+        </div>
+        <div class="team-info">
+          <span class="sport-badge">BASEBALL · KBO LEAGUE</span>
+          <h2>LG 트윈스 (LG Twins)</h2>
+          <p class="member-name">작성자: 김성은</p>
+          <p class="team-desc">
+            <!-- 여기에 LG 트윈스 소개 및 응원하는 이유/에피소드를 작성하세요 -->
+            구단 소개와 좋아하는 이유를 이곳에 작성할 예정입니다.
+          </p>
+          <!-- href 안에 LG 트윈스 하이라이트 유튜브 주소를 넣어주세요 -->
+          <a href="https://www.youtube.com/" target="_blank" class="yt-btn">
+            하이라이트 보러가기
+          </a>
+        </div>
+      </section>
+
+
+
+      <!-- ================================================== -->
+      <!-- [구역 3] 이종연 담당: F1 메르세데스 AMG 페트로나스  -->
+      <!-- ================================================== -->
+      <section id="mercedes-f1" class="team-card mercedes">
+        <div class="img-box">
+          <!-- 업로드한 이미지 파일명과 확장자(.jpg, .png 등)를 정확히 맞춰주세요 -->
+          <img src="mercedes.jpg" alt="메르세데스 AMG F1 이미지" class="team-img">
+        </div>
+        <div class="team-info">
+          <span class="sport-badge">MOTORSPORT · FORMULA 1</span>
+          <h2>메르세데스-AMG 페트로나스 F1</h2>
+          <p class="member-name">작성자: 이종연</p>
+          <p class="team-desc">
+            <!-- 여기에 메르세데스 F1 팀 소개 및 좋아하는 이유/에피소드를 작성하세요 -->
+            팀 소개와 좋아하는 이유를 이곳에 작성할 예정입니다.
+          </p>
+          <!-- href 안에 메르세데스 F1 하이라이트 유튜브 주소를 넣어주세요 -->
+          <a href="https://www.youtube.com/" target="_blank" class="yt-btn">
+            하이라이트 보러가기
+          </a>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- 하단 푸터 영역 -->
+    <footer class="main-footer">
+      <p>오픈소스개발과활용 팀 프로젝트 · 고연우, 김성은, 이종연</p>
+    </footer>
+
+  </div>
+</body>
+</html>
