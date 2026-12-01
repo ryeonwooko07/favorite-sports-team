@@ -158,16 +158,28 @@ body {
   background-color: #034694;
 }
 
-/* ===== [구역 2] LG 트윈스 포인트 색상 (레드) ===== */
+/* ===== [구역 2] LG 트윈스 포인트 색상 (트윈스 레드 · 블랙 · 회색 · 화이트) ===== */
 .lg {
-  border-left: 6px solid #c30452;
+  background: #1b1c19;
+  border: 1px solid #6e6e6e;
+  border-left: 6px solid #bd0936;
 }
 .lg .sport-badge {
-  background-color: rgba(195, 4, 82, 0.3);
-  color: #fb7185;
+  background-color: #ffffff;
+  color: #1b1c19;
+  border: 1px solid #6e6e6e;
+}
+.lg .team-info h2,
+.lg .team-desc {
+  color: #ffffff;
+}
+.lg .member-name {
+  color: #6e6e6e;
 }
 .lg .yt-btn {
-  background-color: #c30452;
+  background-color: #bd0936;
+  color: #ffffff;
+  border: 1px solid #ffffff;
 }
 
 /* ===== [구역 3] 메르세데스 F1 포인트 색상 (페트로나스 민트) ===== */
