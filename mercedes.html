@@ -13,6 +13,8 @@
       --muted: #b5bec0;
       --line: #343a3b;
       --green: #00d2be;
+      --glow-line: rgba(0, 210, 190, .55);
+      --glow-soft: rgba(0, 210, 190, .13);
       font-family: -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
     }
     * { box-sizing: border-box; }
@@ -20,9 +22,27 @@
     a { color: var(--green); text-underline-offset: .2em; }
     a:focus-visible { outline: 2px solid var(--green); outline-offset: 4px; }
     .frame { width: min(calc(100% - 36px), 1160px); margin-inline: auto; }
-    .masthead { border-top: 3px solid var(--green); padding: 24px 0 18px; text-align: center; }
-    .logo { display: inline-flex; padding: 10px 17px; background: #e2e5e5; border-radius: 8px; }
-    .logo img { display: block; width: 72px; height: auto; }
+    .masthead {
+      position: relative;
+      padding: 29px 0 23px;
+      text-align: center;
+      background: radial-gradient(ellipse 260px 135px at 50% 0%, var(--glow-soft), transparent 90%);
+    }
+    .masthead::before {
+      position: absolute;
+      inset: 0 0 auto;
+      height: 1px;
+      background: linear-gradient(90deg, transparent 8%, var(--glow-line) 32%, var(--green) 50%, var(--glow-line) 68%, transparent 92%);
+      box-shadow: 0 0 12px var(--glow-soft);
+      content: "";
+    }
+    .logo { display: inline-flex; padding: 2px 10px; border-radius: 4px; vertical-align: top; }
+    .logo img {
+      display: block;
+      width: 88px;
+      height: auto;
+      filter: brightness(0) invert(1);
+    }
     .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
     .garage {
       display: grid;
@@ -38,7 +58,10 @@
       border-radius: 10px;
       background: var(--surface);
     }
-    .machine--lead { border-color: var(--green); }
+    .machine--lead {
+      border-color: var(--glow-line);
+      box-shadow: 0 0 20px var(--glow-soft);
+    }
     .machine-image {
       position: relative;
       aspect-ratio: 16 / 9;
@@ -59,14 +82,52 @@
       line-height: 1.1;
       letter-spacing: -.035em;
     }
-    .machine--lead strong { color: var(--green); }
+    .machine--lead strong { color: var(--green); text-shadow: 0 0 14px rgba(0, 210, 190, .30); }
     .machine span { color: var(--muted); font-size: .86rem; }
     .menu { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-bottom: 26px; }
-    .menu a { padding: 11px 8px; border: 1px solid var(--line); border-radius: 7px; background: var(--surface); color: var(--silver); text-align: center; text-decoration: none; font-weight: 650; }
-    .menu a:hover { border-color: var(--green); color: var(--green); }
+    .menu a {
+      padding: 11px 8px;
+      border: 1px solid #23615c;
+      border-radius: 7px;
+      background: linear-gradient(180deg, #10211f, #0b100f);
+      color: var(--silver);
+      text-align: center;
+      text-decoration: none;
+      font-weight: 650;
+      transition: border-color .2s ease, box-shadow .2s ease, color .2s ease;
+    }
+    .menu a:hover, .menu a:focus-visible {
+      border-color: var(--green);
+      box-shadow: 0 0 18px var(--glow-soft);
+      color: var(--green);
+    }
+    .track-trace {
+      position: relative;
+      overflow: hidden;
+      height: clamp(54px, 12vh, 111px);
+      margin: 0 1px 23px;
+      border-block: 1px solid rgba(0, 210, 190, .13);
+      background:
+        radial-gradient(ellipse 48% 75% at 52% 51%, rgba(0, 210, 190, .09), transparent 95%),
+        repeating-linear-gradient(90deg, transparent 0 43px, rgba(0, 210, 190, .045) 43px 44px);
+      mask-image: linear-gradient(90deg, transparent, #000 13% 87%, transparent);
+      -webkit-mask-image: linear-gradient(90deg, transparent, #000 13% 87%, transparent);
+    }
+    .track-trace::before, .track-trace::after {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, transparent 4%, var(--glow-line) 27%, var(--green) 58%, var(--glow-line) 76%, transparent 96%);
+      clip-path: polygon(0 71%, 22% 71%, 29% 44%, 44% 44%, 53% 64%, 68% 64%, 78% 31%, 100% 31%, 100% 33%, 78.2% 33%, 68.2% 66%, 52.8% 66%, 43.8% 46%, 29.2% 46%, 22.2% 73%, 0 73%);
+      content: "";
+    }
+    .track-trace::after { translate: 0 9px; opacity: .36; }
     .detail { scroll-margin-top: 12px; max-width: 920px; margin: 0 auto 36px; padding: clamp(16px, 4vw, 38px); background: var(--surface); border: 1px solid var(--line); border-radius: 10px; }
     .detail h2 { margin: .25rem 0 1.25rem; font-size: clamp(1.55rem, 4vw, 2.6rem); line-height: 1.25; }
-    .detail h3 { margin: 1.4rem 0 .35rem; color: var(--green); }
+    .detail h3 {
+      margin: 1.4rem 0 .35rem;
+      color: var(--green);
+      text-shadow: 0 0 14px var(--glow-soft);
+    }
     .detail p { margin: .4rem 0 1rem; }
     .backlinks, .references, .credit { font-size: .88rem; color: var(--muted); }
     .backlinks { display: flex; flex-wrap: wrap; gap: 16px; }
@@ -104,11 +165,15 @@
     .credits-list { margin: .5rem 0; padding-left: 1.2rem; }
     @supports selector(body:has(.detail:target)) {
       .detail:not(:target) { display: none; }
-      body:has(.detail:target) .garage { display: none; }
+      body:has(.detail:target) :is(.garage, .track-trace) { display: none; }
       body:has(#history:target) .menu a[href="#history"],
       body:has(#races:target) .menu a[href="#races"],
       body:has(#season:target) .menu a[href="#season"],
-      body:has(#tech:target) .menu a[href="#tech"] { border-color: var(--green); color: var(--green); }
+      body:has(#tech:target) .menu a[href="#tech"] {
+        border-color: var(--green);
+        color: var(--green);
+        box-shadow: 0 0 18px var(--glow-soft);
+      }
     }
     @media (max-width: 850px) {
       .races-grid { grid-template-columns: minmax(0, 1fr); }
@@ -116,11 +181,16 @@
     @media (max-width: 680px) {
       .frame { width: calc(100% - 24px); }
       .masthead { padding-top: 16px; padding-bottom: 12px; }
+      .logo img { width: 70px; }
+      .track-trace { height: 50px; }
       .garage { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
       .machine--lead { grid-column: 1 / -1; }
       .machine figcaption { padding: 8px 9px 9px; }
       .machine span { font-size: .72rem; }
       .menu { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .menu a { transition: none; }
     }
   </style>
 </head>
@@ -142,7 +212,7 @@
         <figcaption><strong>W05</strong><span>2014 · 터보 하이브리드 시대 첫 타이틀</span></figcaption>
       </figure>
       <figure class="machine">
-        <div class="machine-image"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/Lewis_Hamilton_2020_Tuscan_Grand_Prix_-_race_day.jpg/960px-Lewis_Hamilton_2020_Tuscan_Grand_Prix_-_race_day.jpg" alt="2020년 토스카나 그랑프리를 달리는 루이스 해밀턴의 검은색 W11" width="960" height="640" decoding="async"></div>
+        <div class="machine-image"><img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/3/31/Lewis_Hamilton_2020_Tuscan_Grand_Prix_-_race_day_%28cropped%29.jpg/960px-Lewis_Hamilton_2020_Tuscan_Grand_Prix_-_race_day_%28cropped%29.jpg" alt="2020년 토스카나 그랑프리를 달리는 루이스 해밀턴의 검은색 W11 측면" width="960" height="392" decoding="async"></div>
         <figcaption><strong>W11</strong><span>2020 · 팀과 드라이버 타이틀</span></figcaption>
       </figure>
     </section>
@@ -152,6 +222,7 @@
       <a href="#season">2026 챔피언 시즌</a>
       <a href="#tech">머신 기술</a>
     </nav>
+    <div class="track-trace" aria-hidden="true"></div>
     <section id="history" class="detail" tabindex="-1" aria-labelledby="history-title">
       <p class="backlinks"><a href="#home">메르세데스 첫 화면</a><a href="index.html#mercedes-f1">팀 프로젝트 홈</a></p>
       <h2 id="history-title">팀 역사·기록</h2>
@@ -183,7 +254,7 @@
           <li><a href="https://commons.wikimedia.org/wiki/File:Mercedes-AMG_Petronas_F1_Team_logo_(2026).svg">팀 로고</a> · Mercedes-AMG Petronas F1 Team</li>
           <li><a href="https://commons.wikimedia.org/wiki/File:Kimi_Antonelli_Mercedes_F1_Car_(55383927539)_(cropped).jpg">W17 · Jason Puddephatt</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> · Commons 잘라낸 버전</li>
           <li><a href="https://commons.wikimedia.org/wiki/File:Lewis_Hamilton_2014_China_Race.jpg">W05 · emperornie</a> · <a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a></li>
-          <li><a href="https://commons.wikimedia.org/wiki/File:Lewis_Hamilton_2020_Tuscan_Grand_Prix_-_race_day.jpg">W11 · Eustace Bagge</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></li>
+          <li><a href="https://commons.wikimedia.org/wiki/File:Lewis_Hamilton_2020_Tuscan_Grand_Prix_-_race_day_(cropped).jpg">W11 · Eustace Bagge, Danyele 편집</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a></li>
         </ul>
       </details>
     </section>
