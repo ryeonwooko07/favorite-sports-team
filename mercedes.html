@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>메르세데스-AMG 페트로나스 F1</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --base: #000;
+      --surface: #141617;
+      --silver: #ecedef;
+      --muted: #b5bec0;
+      --line: #343a3b;
+      --green: #00d2be;
+      font-family: -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--base); color: var(--silver); line-height: 1.65; }
+    a { color: var(--green); text-underline-offset: .2em; }
+    a:focus-visible { outline: 2px solid var(--green); outline-offset: 4px; }
+    .frame { width: min(calc(100% - 36px), 1160px); margin-inline: auto; }
+    .masthead { border-top: 3px solid var(--green); padding: 24px 0 18px; text-align: center; }
+    .logo { display: inline-flex; padding: 10px 17px; background: #e2e5e5; border-radius: 8px; }
+    .logo img { display: block; width: 72px; height: auto; }
+    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    .garage { display: grid; grid-template-columns: 1.8fr 1fr; gap: 12px; margin-bottom: 16px; }
+    .machine { position: relative; margin: 0; min-width: 0; overflow: hidden; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); }
+    .machine--lead { grid-row: span 2; border-color: var(--green); }
+    .machine img { display: block; width: 100%; aspect-ratio: 2.35; object-fit: cover; }
+    .machine--lead img { aspect-ratio: 1.8; height: 100%; }
+    .machine figcaption { position: absolute; inset: auto 0 0; padding: 40px 15px 10px; background: linear-gradient(transparent, #000d 55%, #000); }
+    .machine strong { display: block; font-size: clamp(1.3rem, 3.2vw, 2.5rem); line-height: 1.05; letter-spacing: -.035em; }
+    .machine--lead strong { font-size: clamp(2.4rem, 7vw, 5rem); color: var(--green); }
+    .machine span { color: var(--silver); font-size: .82rem; }
+    .menu { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-bottom: 26px; }
+    .menu a { padding: 11px 8px; border: 1px solid var(--line); border-radius: 7px; background: var(--surface); color: var(--silver); text-align: center; text-decoration: none; font-weight: 650; }
+    .menu a:hover { border-color: var(--green); color: var(--green); }
+    .detail { scroll-margin-top: 12px; max-width: 920px; margin: 0 auto 36px; padding: clamp(16px, 4vw, 38px); background: var(--surface); border: 1px solid var(--line); border-radius: 10px; }
+    .detail h2 { margin: .25rem 0 1.25rem; font-size: clamp(1.55rem, 4vw, 2.6rem); line-height: 1.25; }
+    .detail h3 { margin: 1.4rem 0 .35rem; color: var(--green); }
+    .detail p { margin: .4rem 0 1rem; }
+    .backlinks, .references, .credit { font-size: .88rem; color: var(--muted); }
+    .backlinks { display: flex; flex-wrap: wrap; gap: 16px; }
+    .timeline { list-style: none; padding: 0; }
+    .timeline li { border-left: 2px solid var(--green); padding: .3rem .9rem .8rem; }
+    .timeline strong { margin-right: .5rem; color: var(--green); }
+    .race-photo { display: block; width: 100%; aspect-ratio: 2; object-fit: cover; border-radius: 8px; }
+    .race-figure { margin: 0 0 1.3rem; }
+    .race-figure figcaption { margin-top: .4rem; }
+    .watch { display: inline-block; margin: .5rem 0; padding: .6rem 1rem; border-radius: 6px; background: var(--green); color: #000; font-weight: 700; text-decoration: none; }
+    .watch:hover { background: #77eedf; }
+    .records { width: 100%; border-collapse: collapse; margin: 1rem 0; }
+    .records th, .records td { padding: .55rem .4rem; border-bottom: 1px solid var(--line); text-align: left; }
+    .records thead, .records td:last-child { color: var(--green); }
+    .credits-list { margin: .5rem 0; padding-left: 1.2rem; }
+    @supports selector(body:has(.detail:target)) {
+      .detail:not(:target) { display: none; }
+      body:has(.detail:target) .garage { display: none; }
+      body:has(#history:target) .menu a[href="#history"],
+      body:has(#races:target) .menu a[href="#races"],
+      body:has(#season:target) .menu a[href="#season"],
+      body:has(#tech:target) .menu a[href="#tech"] { border-color: var(--green); color: var(--green); }
+    }
+    @media (max-width: 680px) {
+      .frame { width: calc(100% - 24px); }
+      .masthead { padding-top: 16px; padding-bottom: 12px; }
+      .garage { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+      .machine--lead { grid-column: 1 / -1; grid-row: auto; }
+      .machine img { aspect-ratio: 1.8; }
+      .machine--lead img { aspect-ratio: 2.05; }
+      .machine figcaption { padding: 22px 8px 6px; }
+      .machine span { font-size: .72rem; }
+      .menu { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    }
+  </style>
+</head>
+<body>
+  <header id="home" class="masthead">
+    <h1 class="sr-only">메르세데스-AMG 페트로나스 F1</h1>
+    <a class="logo" href="#home" aria-label="메르세데스 첫 화면">
+      <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fc/Mercedes-AMG_Petronas_F1_Team_logo_%282026%29.svg/250px-Mercedes-AMG_Petronas_F1_Team_logo_%282026%29.svg.png" alt="" width="250" height="276">
+    </a>
+  </header>
+  <main class="frame">
+    <section class="garage" aria-label="챔피언십 우승 머신">
+      <figure class="machine machine--lead">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/0/07/Kimi_Antonelli_Mercedes_F1_Car_%2855383927539%29_%28cropped%29.jpg" alt="실버스톤을 주행하는 키미 안토넬리의 검정·실버 W17" width="3213" height="1717" fetchpriority="high">
+        <figcaption><strong>W17</strong><span>2026 · 두 챔피언십 석권</span></figcaption>
+      </figure>
+      <figure class="machine">
+        <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/Lewis_Hamilton%27s_2014_Mercedes_W05_Hybrid_Formula_1_Car_%2852338795301%29.jpg/960px-Lewis_Hamilton%27s_2014_Mercedes_W05_Hybrid_Formula_1_Car_%2852338795301%29.jpg" alt="행사에서 촬영한 은색 메르세데스 W05 하이브리드" width="960" height="638">
+        <figcaption><strong>W05</strong><span>2014 · 터보 하이브리드 시대 첫 타이틀</span></figcaption>
+      </figure>
+      <figure class="machine">
+        <img src="https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/2020_Formula_One_tests_Barcelona%2C_Mercedes-AMG_F1_W11_EQ_Performance%2C_Hamilton.jpg/960px-2020_Formula_One_tests_Barcelona%2C_Mercedes-AMG_F1_W11_EQ_Performance%2C_Hamilton.jpg" alt="바르셀로나 프리시즌 테스트를 달리는 루이스 해밀턴의 W11" width="960" height="487">
+        <figcaption><strong>W11</strong><span>2020 · 팀과 드라이버 우승</span></figcaption>
+      </figure>
+    </section>
+    <nav class="menu" aria-label="메르세데스 콘텐츠">
+      <a href="#history">팀 역사·기록</a>
+      <a href="#races">기억에 남는 경기</a>
+      <a href="#season">2026 챔피언 시즌</a>
+      <a href="#tech">머신 기술</a>
+    </nav>
+    <section id="history" class="detail" tabindex="-1" aria-labelledby="history-title">
+      <p class="backlinks"><a href="#home">메르세데스 첫 화면</a><a href="index.html#mercedes-f1">팀 프로젝트 홈</a></p>
+      <h2 id="history-title">팀 역사·기록</h2>
+      <p>메르세데스는 차체를 만드는 브래클리와 파워유닛을 개발하는 브릭스워스에 기반을 둔 F1 팀이다. 은색 경주차의 전통에서 ‘실버 애로우’라는 별칭이 이어지고 있다.</p>
+      <ol class="timeline">
+        <li><strong>1954–1955</strong> 1954년 시즌 도중 메르세데스에 합류한 후안 마누엘 판지오가 W196을 타고 그해와 1955년 드라이버 타이틀을 차지했다.</li>
+        <li><strong>2010–2012</strong> 2009년 챔피언 팀 브라운 GP를 인수해 2010년 F1에 복귀했다. 2012년 중국 GP에서 니코 로즈버그가 복귀 후 첫 승을 거뒀다.</li>
+        <li><strong>2014–2021</strong> W05의 2014년 우승부터 컨스트럭터 타이틀을 8년 연속 차지했다. 2014년부터 2020년까지는 드라이버 타이틀도 매년 가져갔다.</li>
+        <li><strong>2026</strong> 새 기술 규정의 첫해에 W17으로 통산 9번째 팀 타이틀을 획득했다. 키미 안토넬리도 첫 드라이버 타이틀을 따냈다.</li>
+      </ol>
+      <p class="references"><a href="https://www.formula1.com/en/latest/article/mercedes-incredible-success-through-formula-1-history.7yLliKc36ZI9pd7xzNYFwq">Formula 1 팀 역사</a> · <a href="https://www.mercedesamgf1.com/news/celebrating-the-first-decade-of-the-mercedes-f1-works-team">메르세데스 공식 팀 연혁</a></p>
+      <details class="credit"><summary>첫 화면 사진과 로고 출처</summary>
+        <ul class="credits-list">
+          <li><a href="https://commons.wikimedia.org/wiki/File:Mercedes-AMG_Petronas_F1_Team_logo_(2026).svg">팀 로고</a> · Mercedes-AMG Petronas F1 Team</li>
+          <li><a href="https://commons.wikimedia.org/wiki/File:Kimi_Antonelli_Mercedes_F1_Car_(55383927539)_(cropped).jpg">W17 · Jason Puddephatt</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a> · Commons 잘라낸 버전</li>
+          <li><a href="https://commons.wikimedia.org/wiki/File:Lewis_Hamilton%27s_2014_Mercedes_W05_Hybrid_Formula_1_Car_(52338795301).jpg">W05 · David Merrett</a> · <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a></li>
+          <li><a href="https://commons.wikimedia.org/wiki/File:2020_Formula_One_tests_Barcelona,_Mercedes-AMG_F1_W11_EQ_Performance,_Hamilton.jpg">W11 · Artes Max</a> · <a href="https://creativecommons.org/licenses/by-sa/2.0/">CC BY-SA 2.0</a></li>
+        </ul>
+        사진은 카드 비율에 맞춰 화면에서 일부 잘려 보일 수 있다.
+      </details>
+    </section>
+    <section id="races" class="detail" tabindex="-1" aria-labelledby="race-title">
+      <p class="backlinks"><a href="#home">메르세데스 첫 화면</a><a href="index.html#mercedes-f1">팀 프로젝트 홈</a></p>
+      <h2 id="race-title">2024 영국 GP · 실버스톤</h2>
+      <figure class="race-figure">
+        <img class="race-photo" src="https://upload.wikimedia.org/wikipedia/commons/7/70/2024_British_Grand_Prix%2C_Hamilton_%285%29.jpg" alt="2024년 영국 그랑프리 주말의 루이스 해밀턴과 W15" width="4606" height="2657" loading="lazy">
+        <figcaption class="credit">실버스톤에서 주행 중인 W15 · <a href="https://commons.wikimedia.org/wiki/File:2024_British_Grand_Prix,_Hamilton_(5).jpg">Jen Ross</a> · <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a></figcaption>
+      </figure>
+      <h3>승부를 가른 타이어 교체</h3>
+      <p>레이스 중반에 비가 내리면서 드라이버들은 인터미디어트 타이어로 바꿨다. 노면이 마르기 시작하자 메르세데스는 해밀턴을 피트로 불러 슬릭으로 전환했다. 교체 구간에서 선두에 오른 해밀턴은 막스 베르스타펜의 추격을 뿌리쳤다.</p>
+      <h3>기억에 남는 이유</h3>
+      <p>해밀턴의 945일 만의 우승이자 실버스톤 9번째 승리였다. 같은 트랙 위에서도 팀마다 노면을 다르게 읽었고, 타이어를 바꾼 몇 바퀴가 경기 전체의 흐름을 뒤집었다는 점이 인상적이었다.</p>
+      <a class="watch" href="https://www.youtube.com/watch?v=yPvoKz6tyJs">F1 공식 유튜브 하이라이트</a>
+      <p class="references"><a href="https://www.formula1.com/en/latest/article/from-spectacularly-mastering-the-rain-to-crossing-the-line-on-three-wheels.6t3Dq9ofI9P1jzs4rbgCAV">Formula 1 경기 기록</a></p>
+    </section>
+    <section id="season" class="detail" tabindex="-1" aria-labelledby="season-title">
+      <p class="backlinks"><a href="#home">메르세데스 첫 화면</a><a href="index.html#mercedes-f1">팀 프로젝트 홈</a></p>
+      <h2 id="season-title">2026 챔피언 시즌</h2>
+      <p class="credit">2026년 11월 29일 카타르 GP 종료 기준 · 아부다비 GP 전</p>
+      <table class="records">
+        <thead><tr><th scope="col">부문</th><th scope="col">순위</th><th scope="col">점수</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">메르세데스</th><td>1위 · 팀 챔피언</td><td>709점</td></tr>
+          <tr><th scope="row">키미 안토넬리</th><td>1위 · 드라이버 챔피언</td><td>427점</td></tr>
+          <tr><th scope="row">조지 러셀</th><td>3위</td><td>282점</td></tr>
+        </tbody>
+      </table>
+      <ol class="timeline">
+        <li><strong>3월 · 호주</strong> 러셀과 안토넬리가 개막전을 1–2위로 마쳤다.</li>
+        <li><strong>11월 · 멕시코시티</strong> 안토넬리가 첫 드라이버 타이틀을 확정했다.</li>
+        <li><strong>11월 · 상파울루</strong> 러셀 4위와 안토넬리 5위로 22점을 더해 메르세데스의 9번째 컨스트럭터 타이틀을 확정했다.</li>
+        <li><strong>11월 · 카타르</strong> 안토넬리와 러셀이 1–2위를 차지해 43점을 얻었다. 안토넬리의 시즌 10번째 GP 우승이었다.</li>
+      </ol>
+      <p class="references"><a href="https://www.formula1.com/en/results/2026/team/Mercedes">팀 경기별 점수</a> · <a href="https://www.formula1.com/en/results/2026/drivers">드라이버 순위</a> · <a href="https://www.formula1.com/en/results/2026/races/1301/qatar/race-result">카타르 결과</a></p>
+    </section>
+    <section id="tech" class="detail" tabindex="-1" aria-labelledby="tech-title">
+      <p class="backlinks"><a href="#home">메르세데스 첫 화면</a><a href="index.html#mercedes-f1">팀 프로젝트 홈</a></p>
+      <h2 id="tech-title">머신 기술</h2>
+      <p>같은 규정에서 팀마다 다른 머신이 나온다는 점이 메르세데스를 응원하는 이유다. 공기역학과 파워유닛을 어떻게 조합하는지 보면, 같은 차라도 서킷에 따라 강점이 달라지는 이유가 보인다.</p>
+      <h3>W11 · 스티어링 휠을 당기면 무엇이 달라질까?</h3>
+      <p>DAS는 드라이버가 스티어링 휠을 앞뒤로 움직여 앞바퀴의 토 각도, 즉 위에서 보았을 때 타이어가 안쪽이나 바깥쪽으로 향하는 정도를 바꾸는 장치였다. 코너에서 필요한 조향 특성과 직선에서의 타이어 거동을 다르게 관리할 수 있다는 발상이 흥미롭다.</p>
+      <h3>W13·W14 · 제로팟과 바닥 공력</h3>
+      <p>2022년부터 바닥 아래 터널을 통과하는 공기 흐름이 다운포스에서 큰 비중을 차지했다. 초기 메르세데스는 사이드포드가 매우 좁은 이른바 제로팟을 택했다. 바닥은 지면과의 간격에 따라 성능이 크게 달라지므로 차고 관리도 중요했다. 메르세데스는 2023년 모나코에서 W14의 사이드포드와 바닥, 앞 서스펜션을 함께 바꿨다.</p>
+      <h3>W17 · 직선에서 윙을 열고, 전기 에너지를 배분하다</h3>
+      <p>2026년 규정은 지정 구간에서 앞·뒤 윙을 저항이 낮은 스트레이트 모드로 전환할 수 있게 한다. 코너 모드에서는 더 큰 다운포스를 확보한다. 하이브리드 파워유닛은 회수한 전기 에너지를 랩의 어느 구간에서 방출하느냐에 따라 가속과 직선 속도가 달라진다. 윙을 움직이는 액티브 에어로와 추월에 쓰이는 전기 에너지 기능은 서로 다른 시스템이다.</p>
+      <p class="references"><a href="https://www.formula1.com/en/latest/article/das-explained-what-we-know-so-far-about-mercedes-trick-new-steering-system.4vgDQ6cc20xUfhdZGT0ejB">F1 DAS 해설</a> · <a href="https://www.formula1.com/en/latest/article/first-look-mercedes-hotly-anticipated-upgrades-break-cover-in-monaco-with.6IL3x8BlFpL08dkuRtmKHo">F1 W14 모나코 업데이트</a> · <a href="https://www.mercedesamgf1.com/news/mercedes-amg-f1-2026-challenger-w17-revealed">메르세데스 W17 발표</a></p>
+    </section>
+  </main>
+</body>
+</html>
