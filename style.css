@@ -158,40 +158,87 @@ body {
   background-color: #034694;
 }
 
-/* ===== [구역 2] LG 트윈스 포인트 색상 (트윈스 레드 · 블랙 · 회색 · 화이트) ===== */
+/* ===== [구역 2] LG 트윈스 포인트 색상 (레드) ===== */
 .lg {
-  background: #1b1c19;
-  border: 1px solid #6e6e6e;
-  border-left: 6px solid #bd0936;
+  border-left: 6px solid #c30452;
 }
 .lg .sport-badge {
-  background-color: #ffffff;
-  color: #1b1c19;
-  border: 1px solid #6e6e6e;
-}
-.lg .team-info h2,
-.lg .team-desc {
-  color: #ffffff;
-}
-.lg .member-name {
-  color: #6e6e6e;
+  background-color: rgba(195, 4, 82, 0.3);
+  color: #fb7185;
 }
 .lg .yt-btn {
-  background-color: #bd0936;
-  color: #ffffff;
-  border: 1px solid #ffffff;
+  background-color: #c30452;
 }
 
-/* ===== [구역 3] 메르세데스 F1 포인트 색상 (페트로나스 민트) ===== */
+/* ===== [구역 3] 메르세데스 F1 (실버·페트로나스 민트) ===== */
 .mercedes {
+  align-items: flex-start;
   border-left: 6px solid #00d2be;
 }
 .mercedes .sport-badge {
   background-color: rgba(0, 210, 190, 0.2);
-  color: #2dd4bf;
+  color: #5eead4;
+}
+.mercedes h2 {
+  color: #e2e8f0;
+}
+.mercedes h3 {
+  color: #99f6e4;
+  font-size: 1rem;
+  margin-bottom: 6px;
+}
+.mercedes .team-desc {
+  font-weight: 500;
+  white-space: normal;
+}
+.mercedes .mercedes-history {
+  padding-left: 1.25rem;
+  margin-bottom: 20px;
+  color: #cbd5e1;
+}
+.mercedes .mercedes-history li + li {
+  margin-top: 6px;
+}
+.mercedes .mercedes-history strong {
+  color: #e2e8f0;
+}
+.mercedes .mercedes-media {
+  flex: 0 1 36%;
+  min-width: 0;
+  border: 1px solid #64748b;
+  border-radius: 12px;
+  overflow: hidden;
+  background-color: #0f172a;
+}
+.mercedes .mercedes-media img {
+  height: auto;
+}
+.mercedes .mercedes-media figcaption,
+.mercedes .mercedes-sources {
+  color: #cbd5e1;
+  font-size: 0.78rem;
+}
+.mercedes .mercedes-media figcaption {
+  padding: 8px 12px;
+}
+.mercedes .mercedes-sources {
+  margin-top: 12px;
+}
+.mercedes .mercedes-media a,
+.mercedes .mercedes-sources a {
+  color: #99f6e4;
 }
 .mercedes .yt-btn {
-  background-color: #00a19b;
+  background-color: #5eead4;
+  color: #0b1120;
+}
+@media (max-width: 700px) {
+  .team-card.mercedes {
+    align-items: stretch;
+  }
+  .mercedes .mercedes-media {
+    flex: none;
+  }
 }
 
 /* ===== 하단 푸터 ===== */
