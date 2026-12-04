@@ -1,0 +1,442 @@
+﻿<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LG 트윈스 (LG TWINS)</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --base: #070709;
+      --surface: #141418;
+      --silver: #f0f0f4;
+      --muted: #b5b5c0;
+      --line: #34343e;
+      --green: #d80546;
+      --glow-line: rgba(216, 5, 70, .55);
+      --glow-soft: rgba(216, 5, 70, .15);
+      font-family: -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--base); color: var(--silver); line-height: 1.65; }
+    a { color: var(--green); text-underline-offset: .2em; }
+    a:focus-visible { outline: 2px solid var(--green); outline-offset: 4px; }
+    .frame { width: min(calc(100% - 36px), 1160px); margin-inline: auto; }
+    .masthead {
+      position: relative;
+      padding: 29px 0 23px;
+      text-align: center;
+      background: radial-gradient(ellipse 260px 135px at 50% 0%, var(--glow-soft), transparent 90%);
+    }
+    .masthead::before {
+      position: absolute;
+      inset: 0 0 auto;
+      height: 1px;
+      background: linear-gradient(90deg, transparent 8%, var(--glow-line) 32%, var(--green) 50%, var(--glow-line) 68%, transparent 92%);
+      box-shadow: 0 0 12px var(--glow-soft);
+      content: "";
+    }
+    .logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 6px 18px;
+      border: 1px solid var(--glow-line);
+      border-radius: 999px;
+      background: rgba(216, 5, 70, .08);
+      color: var(--silver);
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: .06em;
+      text-decoration: none;
+    }
+    .logo span { color: var(--green); }
+    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+    .garage {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 16px;
+    }
+    .machine {
+      margin: 0;
+      min-width: 0;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: var(--surface);
+    }
+    .machine--lead {
+      border-color: var(--glow-line);
+      box-shadow: 0 0 20px var(--glow-soft);
+    }
+    .machine-image {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      background: #0d0d12;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .machine-image img {
+      position: absolute;
+      inset: 0;
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .era-badge {
+      font-size: clamp(2.2rem, 4.5vw, 3.4rem);
+      font-weight: 900;
+      letter-spacing: -.04em;
+      color: rgba(240, 240, 244, .18);
+    }
+    .machine figcaption { padding: 11px 14px 13px; border-top: 1px solid var(--line); }
+    .machine strong {
+      display: block;
+      font-size: clamp(1.35rem, 2.8vw, 2.05rem);
+      line-height: 1.15;
+      letter-spacing: -.035em;
+    }
+    .machine--lead strong { color: var(--green); text-shadow: 0 0 14px rgba(216, 5, 70, .35); }
+    .machine span { color: var(--muted); font-size: .86rem; }
+    .menu { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; margin-bottom: 26px; }
+    .menu a {
+      padding: 11px 8px;
+      border: 1px solid #591c2f;
+      border-radius: 7px;
+      background: linear-gradient(180deg, #211016, #100b0d);
+      color: var(--silver);
+      text-align: center;
+      text-decoration: none;
+      font-weight: 650;
+      transition: border-color .2s ease, box-shadow .2s ease, color .2s ease;
+    }
+    .menu a:hover, .menu a:focus-visible {
+      border-color: var(--green);
+      box-shadow: 0 0 18px var(--glow-soft);
+      color: #ff4d82;
+    }
+    .championships {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px 14px;
+      margin: 0 0 24px;
+    }
+    .title-group {
+      min-width: 0;
+      padding: 10px 14px 12px;
+      border: 1px solid #382028;
+      border-radius: 8px;
+      background: linear-gradient(180deg, #181013, #0b0809);
+    }
+    .title-group h2 {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: .5rem;
+      margin: 0 0 8px;
+      font-size: .9rem;
+      font-weight: 650;
+    }
+    .title-count {
+      color: var(--green);
+      font-variant-numeric: tabular-nums;
+      font-size: 1rem;
+      white-space: nowrap;
+    }
+    .title-stars {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 6px;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+    .title-star {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+    }
+    .title-star__symbol {
+      color: var(--silver);
+      font-family: Arial, sans-serif;
+      font-size: clamp(1rem, 2vw, 1.4rem);
+      line-height: 1;
+    }
+    .title-group--team .title-star__symbol { color: var(--green); }
+    .title-star--latest .title-star__symbol { text-shadow: 0 0 10px rgba(216, 5, 70, .80); }
+    .title-star__year {
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+      font-size: .75rem;
+      white-space: nowrap;
+    }
+    .championship-note {
+      grid-column: 1 / -1;
+      margin: 0;
+      color: var(--muted);
+      font-size: .78rem;
+    }
+    .detail { scroll-margin-top: 12px; max-width: 920px; margin: 0 auto 36px; padding: clamp(16px, 4vw, 38px); background: var(--surface); border: 1px solid var(--line); border-radius: 10px; }
+    .detail h2 { margin: .25rem 0 1.25rem; font-size: clamp(1.55rem, 4vw, 2.6rem); line-height: 1.25; }
+    .detail h3 {
+      margin: 1.4rem 0 .35rem;
+      color: #ff4d82;
+      text-shadow: 0 0 14px var(--glow-soft);
+    }
+    .detail p { margin: .4rem 0 1rem; }
+    .backlinks, .references, .credit { font-size: .88rem; color: var(--muted); }
+    .backlinks { display: flex; flex-wrap: wrap; gap: 16px; }
+    .detail--races { max-width: none; }
+    .races-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(18px, 3vw, 34px); }
+    .race-story { min-width: 0; }
+    .race-story h3 { margin-top: .45rem; font-size: clamp(1.15rem, 2.3vw, 1.5rem); }
+    .race-story h4 { margin: 1rem 0 .25rem; color: var(--silver); }
+    .race-figure { margin: 0 0 1.3rem; }
+    .race-figure img {
+      display: block;
+      width: 100%;
+      max-height: 280px;
+      object-fit: cover;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+    }
+    .race-figure figcaption { margin-top: .4rem; }
+    .chapter { margin-top: 1.45rem; padding-top: .65rem; border-top: 1px solid var(--line); }
+    .chapter h3 { margin-top: .5rem; }
+    .table-scroll { overflow-x: auto; }
+    .records caption { caption-side: bottom; text-align: left; color: var(--muted); font-size: .83rem; padding-top: .5rem; }
+    .records .points { font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .rounds { margin: 1.4rem 0; }
+    .rounds summary { color: #ff4d82; font-weight: 700; cursor: pointer; }
+    .rounds .records { min-width: 450px; }
+    .watch { display: inline-block; margin: .5rem 0; padding: .6rem 1rem; border-radius: 6px; background: var(--green); color: #fff; font-weight: 700; text-decoration: none; }
+    .watch:hover { background: #ff2e6d; }
+    .records { width: 100%; border-collapse: collapse; margin: 1rem 0; }
+    .records th, .records td { padding: .55rem .4rem; border-bottom: 1px solid var(--line); text-align: left; }
+    .records thead, .records td:last-child { color: #ff4d82; }
+    .credits-list { margin: .5rem 0; padding-left: 1.2rem; }
+    @supports selector(body:has(.detail:target)) {
+      .detail:not(:target) { display: none; }
+      body:has(.detail:target) :is(.garage, .championships) { display: none; }
+      body:has(#history:target) .menu a[href="#history"],
+      body:has(#races:target) .menu a[href="#races"],
+      body:has(#season:target) .menu a[href="#season"],
+      body:has(#tech:target) .menu a[href="#tech"] {
+        border-color: var(--green);
+        color: #ff4d82;
+        box-shadow: 0 0 18px var(--glow-soft);
+      }
+    }
+    @media (max-width: 850px) {
+      .races-grid { grid-template-columns: minmax(0, 1fr); }
+    }
+    @media (max-width: 680px) {
+      .frame { width: calc(100% - 24px); }
+      .masthead { padding-top: 16px; padding-bottom: 12px; }
+      .championships { grid-template-columns: minmax(0, 1fr); }
+      .garage { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+      .machine--lead { grid-column: 1 / -1; }
+      .machine figcaption { padding: 8px 9px 9px; }
+      .machine span { font-size: .72rem; }
+      .menu { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .menu a { transition: none; }
+    }
+  </style>
+</head>
+<body>
+  <header id="home" class="masthead">
+    <h1 class="sr-only">LG 트윈스 (LG TWINS)</h1>
+    <a class="logo" href="#home" aria-label="LG 트윈스 첫 화면">
+      <span>LG</span> TWINS · SEOUL
+    </a>
+  </header>
+  <main class="frame">
+    <section class="garage" aria-label="LG 트윈스 우승 연대기">
+      <figure class="machine machine--lead">
+        <div class="machine-image"><img src="lg.jpg" alt="LG 트윈스 대표 이미지" decoding="async"></div>
+        <figcaption><strong>2023 통합우승</strong><span>29년 만의 정상 복귀 · 정규시즌·한국시리즈 제패</span></figcaption>
+      </figure>
+      <figure class="machine">
+        <div class="machine-image"><span class="era-badge">1990</span></div>
+        <figcaption><strong>1990 창단 우승</strong><span>재창단 첫해 정규시즌·한국시리즈 통합우승</span></figcaption>
+      </figure>
+      <figure class="machine">
+        <div class="machine-image"><span class="era-badge">1994</span></div>
+        <figcaption><strong>1994 신바람 야구</strong><span>81승 압도적 1위 · 구단 두 번째 통합우승</span></figcaption>
+      </figure>
+    </section>
+    <nav class="menu" aria-label="LG 트윈스 콘텐츠">
+      <a href="#history">팀 역사·기록</a>
+      <a href="#races">기억에 남는 경기</a>
+      <a href="#season">2023 챔피언 시즌</a>
+      <a href="#tech">팀 전력·전술</a>
+    </nav>
+    <section class="championships" aria-label="LG 트윈스 역대 우승 기록">
+      <article class="title-group title-group--driver">
+        <h2>정규시즌 우승<span class="title-count">3회</span></h2>
+        <ol class="title-stars" role="list">
+          <li class="title-star" title="1990 · 백인천 감독"><span class="title-star__symbol" aria-hidden="true">★</span><span class="title-star__year">1990</span><span class="sr-only"> 1990 정규시즌 우승</span></li>
+          <li class="title-star" title="1994 · 이광환 감독"><span class="title-star__symbol" aria-hidden="true">★</span><span class="title-star__year">1994</span><span class="sr-only"> 1994 정규시즌 우승</span></li>
+          <li class="title-star title-star--latest" title="2023 · 염경엽 감독"><span class="title-star__symbol" aria-hidden="true">★</span><span class="title-star__year">2023</span><span class="sr-only"> 2023 정규시즌 우승</span></li>
+        </ol>
+      </article>
+      <article class="title-group title-group--team">
+        <h2>한국시리즈 우승<span class="title-count">3회</span></h2>
+        <ol class="title-stars" role="list">
+          <li class="title-star" title="1990 · 한국시리즈 4승 무패"><span class="title-star__symbol" aria-hidden="true">★</span><span class="title-star__year">1990</span><span class="sr-only"> 1990 한국시리즈 우승</span></li>
+          <li class="title-star" title="1994 · 한국시리즈 4승 무패"><span class="title-star__symbol" aria-hidden="true">★</span><span class="title-star__year">1994</span><span class="sr-only"> 1994 한국시리즈 우승</span></li>
+          <li class="title-star title-star--latest" title="2023 · 한국시리즈 4승 1패"><span class="title-star__symbol" aria-hidden="true">★</span><span class="title-star__year">2023</span><span class="sr-only"> 2023 한국시리즈 우승</span></li>
+        </ol>
+      </article>
+      <p class="championship-note">별 하나는 우승한 한 시즌을 뜻합니다. 세 차례 우승 모두 정규시즌과 한국시리즈를 동시에 석권한 통합우승입니다. <a href="#history">팀 역사 보기</a></p>
+    </section>
+
+    <section id="history" class="detail" tabindex="-1" aria-labelledby="history-title">
+      <p class="backlinks"><a href="#home">LG 트윈스 첫 화면</a><a href="index.html#lg-twins">팀 프로젝트 홈</a></p>
+      <h2 id="history-title">팀 역사·기록</h2>
+      <p>LG 트윈스의 역사는 1982년 프로야구 원년 창단한 MBC 청룡을 1990년 럭키금성그룹(현 LG그룹)이 인수하며 시작됐다. 서울 잠실야구장을 홈구장으로 사용하며 서울을 대표하는 인기 구단으로 자리 잡았다.</p>
+
+      <article class="chapter">
+        <h3>1990 · 창단 첫해의 기적과 첫 우승</h3>
+        <p>1990년 3월 재창단한 LG 트윈스는 백인천 감독의 지휘 아래 창단 첫해 정규시즌 1위에 올랐다. 한국시리즈에서는 삼성 라이온즈를 상대로 4연승을 거두며 구단 역사상 첫 통합우승을 달성했다.</p>
+        <p>김용수, 김상훈, 노찬엽 등 주축 선수들의 활약이 돋보였으며, 서울 연고 팀의 첫 한국시리즈 우승이라는 기록을 남겼다.</p>
+      </article>
+      <article class="chapter">
+        <h3>1994 · 신바람 야구와 전성기</h3>
+        <p>이광환 감독이 도입한 자율 야구와 투수 분업화 시스템이 자리 잡으며 1994년 정규시즌 81승 45패로 압도적인 1위를 기록했다. 유지현·김재현·서용빈으로 이어지는 '신인 3총사'가 타선을 이끌었고, 이상훈·김태원·정삼흠이 선발진을 지켰다.</p>
+        <p>한국시리즈에서 태평양 돌핀스를 4연승으로 제압하며 두 번째 통합우승을 차지했고, 당시 LG의 공격적이고 빠른 야구는 '신바람 야구'라는 별칭을 얻었다.</p>
+      </article>
+      <article class="chapter">
+        <h3>2000년대–2022 · 암흑기와 가을야구 재건</h3>
+        <p>1997년과 1998년, 2002년 한국시리즈에 진출했으나 모두 준우승에 머물렀고, 이후 2003년부터 2012년까지 10년 연속 포스트시즌 진출에 실패하는 긴 침체기를 겪었다.</p>
+        <p>2013년 플레이오프 진출을 계기로 리빌딩과 육성 시스템을 정비하며 꾸준히 가을야구에 진출하는 강팀으로 체질을 개선했다.</p>
+      </article>
+      <article class="chapter">
+        <h3>2023–현재 · 29년 만의 정상 복귀</h3>
+        <p>염경엽 감독 부임 첫해인 2023년, LG는 탄탄한 불펜진과 기동력 야구를 앞세워 정규시즌 1위를 확정했다. KT 위즈와 맞붙은 한국시리즈에서 1차전 패배 후 4연승(시리즈 전적 4승 1패)을 거두며 1994년 이후 29년 만에 통합우승의 한을 풀었다. 더 자세한 성적은 위의 ‘2023 챔피언 시즌’ 메뉴에서 볼 수 있다.</p>
+      </article>
+      <p class="references"><a href="https://www.koreabaseball.com/Record/Team/Hitter/Basic1.aspx">KBO 공식 팀 기록</a> · <a href="https://www.lgtwins.com/service/html.ncd?view=/pc_twins/twins/twins_history">LG 트윈스 구단 역사</a> · <a href="https://www.lgtwins.com">트윈스 공식 홈페이지</a></p>
+      <details class="credit"><summary>사진 및 자료 출처</summary>
+        <ul class="credits-list">
+          <li>팀 메인 사진 · 프로젝트 폴더 내 <code>lg.jpg</code></li>
+          <li>구단 연혁 및 기록 · KBO 한국야구위원회 및 LG 트윈스 공식 홈페이지</li>
+        </ul>
+      </details>
+    </section>
+
+    <section id="races" class="detail detail--races" tabindex="-1" aria-labelledby="race-title">
+      <p class="backlinks"><a href="#home">LG 트윈스 첫 화면</a><a href="index.html#lg-twins">팀 프로젝트 홈</a></p>
+      <h2 id="race-title">기억에 남는 경기</h2>
+      <div class="races-grid">
+        <article class="race-story">
+          <h3>2023 한국시리즈 3차전 · 오지환의 역전 결승 스리런</h3>
+          <figure class="race-figure">
+            <img src="lg.jpg" alt="LG 트윈스 한국시리즈 3차전 기념" loading="lazy" decoding="async">
+            <figcaption class="credit">2023년 11월 10일 수원 KT위즈파크 · 시리즈 분수령이 된 원정 3차전</figcaption>
+          </figure>
+          <h4>시리즈 분수령이 된 1승 1패 상황</h4>
+          <p>잠실에서 열린 1·2차전을 1승 1패로 나눠 가진 뒤 수원으로 이동한 3차전은 양 팀 모두에게 물러설 수 없는 승부였다. 7회까지 5-7로 뒤지며 패색이 짙던 LG는 8회초 박동원의 투런 홈런으로 7-7 동점을 만들며 추격의 불씨를 살렸다.</p>
+          <h4>9회초 2사 후 터진 극적인 한 방</h4>
+          <p>9회초 2사 1·2루 위기이자 기회에서 주장 오지환이 타석에 들어섰다. 상대 마무리 김재윤의 직구를 받아친 타구는 우측 담장을 넘어가는 역전 스리런 홈런으로 연결됐다. 9회말 마무리 고우석이 실점 없이 경기를 매조지으며 8-7 역전승을 거뒀다.</p>
+          <p>인상 깊은 건 2023년 한국시리즈 MVP를 차지한 오지환이 2차전 박동원에 이어 3차전까지 경기 후반 결정적인 홈런으로 팀 분위기를 완전히 가져왔다는 점이다.</p>
+          <a class="watch" href="https://www.youtube.com/results?search_query=2023+한국시리즈+3차전+하이라이트" target="_blank">KBO 공식 하이라이트 검색</a>
+          <p class="references"><a href="https://www.koreabaseball.com/Schedule/GameCenter/Main.aspx">공식 경기 기록</a> · <a href="https://youtu.be/J8wdEC6YVDo" target="_blank" rel="noopener noreferrer">박해민 수비 TOP 10 영상</a></p>
+        </article>
+        <article class="race-story">
+          <h3>2023 한국시리즈 5차전 · 잠실에서 완성한 29년 만의 피날레</h3>
+          <figure class="race-figure">
+            <img src="lg.jpg" alt="LG 트윈스 한국시리즈 5차전 우승" loading="lazy" decoding="async">
+            <figcaption class="credit">2023년 11월 13일 서울 잠실야구장 · 29년 만의 통합우승 확정 순간</figcaption>
+          </figure>
+          <h4>선발 케이시 켈리의 호투와 타선 폭발</h4>
+          <p>시리즈 전적 3승 1패로 앞선 5차전에서 선발 케이시 켈리는 5이닝 1실점으로 막아내며 승리 투수 요건을 갖췄다. 타선에서는 박해민의 적시타와 문보경의 활약으로 일찌감치 점수 차를 벌렸다.</p>
+          <h4>마지막 아웃카운트와 29년 만의 환호</h4>
+          <p>6-2로 앞선 9회초 마무리 고우석이 마운드에 올라 마지막 타자를 뜬공으로 처리하며 경기를 끝냈다. 1994년 이후 29년 만에 잠실 홈구장에서 우승 트로피를 들어 올리는 순간이었다.</p>
+          <p>시리즈 1차전을 내주고도 내리 4경기를 잡아낸 집중력은 2023년 LG 트윈스가 정규시즌 1위 팀으로서 가진 저력을 보여준 대목이다.</p>
+          <a class="watch" href="https://www.youtube.com/results?search_query=2023+한국시리즈+5차전+하이라이트" target="_blank">KBO 공식 하이라이트 검색</a>
+          <p class="references"><a href="https://www.koreabaseball.com/Schedule/GameCenter/Main.aspx">공식 경기 기록</a> · <a href="https://youtu.be/J8wdEC6YVDo" target="_blank" rel="noopener noreferrer">박해민 수비 TOP 10 영상</a></p>
+        </article>
+      </div>
+    </section>
+
+    <section id="season" class="detail" tabindex="-1" aria-labelledby="season-title">
+      <p class="backlinks"><a href="#home">LG 트윈스 첫 화면</a><a href="index.html#lg-twins">팀 프로젝트 홈</a></p>
+      <h2 id="season-title">2023 챔피언 시즌</h2>
+      <p class="credit">2023년 KBO 리그 정규시즌 및 한국시리즈 종료 기준 · 정규시즌 144경기 · 한국시리즈 5경기</p>
+      <p>LG 트윈스는 2023시즌 정규시즌 86승 2무 56패(승률 0.606)를 기록하며 2위 KT 위즈를 6.5경기 차로 따돌리고 정규시즌 1위와 한국시리즈 통합우승을 동시에 달성했다.</p>
+      <div class="table-scroll">
+        <table class="records">
+          <thead><tr><th scope="col">부문</th><th scope="col">순위</th><th scope="col">주요 기록</th><th scope="col">비고</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">LG 트윈스 (팀)</th><td>1위 · 통합우승</td><td>86승 2무 56패 (승률 0.606)</td><td class="points">팀 타율 1위 (0.279)</td></tr>
+            <tr><th scope="row">오스틴 딘</th><td>외인 타자 핵심</td><td>타율 0.313 · 23홈런 · 95타점</td><td class="points">구단 최초 외인 골든글러브</td></tr>
+            <tr><th scope="row">홍창기</th><td>출루율 1위</td><td>타율 0.332 · 출루율 0.444</td><td class="points">KBO 출루율왕</td></tr>
+            <tr><th scope="row">필승 불펜진</th><td>팀 불펜 1위</td><td>평균자책점 3.43</td><td class="points">유영찬·함덕주·고우석 활약</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <article class="chapter">
+        <h3>시즌 초반 · 탄탄한 공격력으로 상위권 안착</h3>
+        <p>개막 직후 외국인 타자 오스틴 딘이 빠르게 KBO 리그에 적응하며 중심 타선의 고민을 해결했다. 리드오프 홍창기와 박해민이 출루하면 김현수, 오스틴, 문보경이 불러들이는 득점 공식이 가동되며 초반부터 선두권 경쟁을 이끌었다.</p>
+      </article>
+      <article class="chapter">
+        <h3>중반 · 리그 최강 불펜의 힘으로 선두 독주</h3>
+        <p>여름철 순위 싸움이 치열해지면서 LG의 두터운 불펜진이 진가를 발휘했다. 함덕주, 백승현, 유영찬, 박명근으로 이어지는 허리 라인이 경기 후반 역전을 허용하지 않으며 7월 이후 단독 1위 자리를 굳건히 지켰다.</p>
+      </article>
+      <article class="chapter">
+        <h3>시즌 후반 · 29년 만의 정규시즌 1위 확정</h3>
+        <p>시즌 막판 연승 행진을 달리며 매직넘버를 지워나간 LG는 10월 초 정규시즌 1위를 확정 지었다. 이후 충분한 휴식과 청백전을 통해 한국시리즈를 대비했고, 11월 13일 잠실에서 통합우승의 마침표를 찍었다.</p>
+      </article>
+      <details class="rounds">
+        <summary>주요 선수 정규시즌 핵심 성적 펼치기</summary>
+        <div class="table-scroll">
+          <table class="records">
+            <caption>타자는 타율 / 홈런 / 타점, 투수는 승패 / 세이브 / 평균자책점 기준이다.</caption>
+            <thead><tr><th scope="col">선수명</th><th scope="col">포지션</th><th scope="col">주요 성적</th><th scope="col">비고</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">홍창기</th><td>외야수</td><td>타율 0.332 / 1홈런 / 65타점</td><td>출루율 1위 (0.444)</td></tr>
+              <tr><th scope="row">오스틴 딘</th><td>내야수</td><td>타율 0.313 / 23홈런 / 95타점</td><td>1루수 골든글러브</td></tr>
+              <tr><th scope="row">오지환</th><td>내야수</td><td>타율 0.268 / 8홈런 / 62타점</td><td>한국시리즈 MVP</td></tr>
+              <tr><th scope="row">박동원</th><td>포수</td><td>타율 0.249 / 20홈런 / 75타점</td><td>포수 골든글러브</td></tr>
+              <tr><th scope="row">문보경</th><td>내야수</td><td>타율 0.301 / 10홈런 / 72타점</td><td>3루수 주전 도약</td></tr>
+              <tr><th scope="row">임찬규</th><td>투수</td><td>14승 3패 / 평균자책점 3.42</td><td>토종 에이스 활약</td></tr>
+              <tr><th scope="row">케이시 켈리</th><td>투수</td><td>10승 7패 / 평균자책점 3.83</td><td>5년 연속 두 자릿수 승수</td></tr>
+              <tr><th scope="row">고우석</th><td>투수</td><td>3승 8패 15세이브 / 평균자책점 3.68</td><td>한국시리즈 헹가래 투수</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </details>
+      <p class="references"><a href="https://www.koreabaseball.com/Record/TeamRank/TeamRank.aspx">KBO 팀 순위</a></p>
+    </section>
+
+    <section id="tech" class="detail" tabindex="-1" aria-labelledby="tech-title">
+      <p class="backlinks"><a href="#home">LG 트윈스 첫 화면</a><a href="index.html#lg-twins">팀 프로젝트 홈</a></p>
+      <h2 id="tech-title">팀 전력·전술</h2>
+      <p>넓은 잠실야구장을 홈으로 쓰면서도 리그 최강의 공격력과 기동력을 결합해 승리를 만들어낸다는 점이 LG 트윈스를 응원하는 이유다. 경기를 볼 때는 타자들의 출루 능력과 함께 주루 플레이, 그리고 경기 후반을 지키는 불펜 운용을 살펴보면 재미있다.</p>
+
+      <article class="chapter">
+        <h3>잠실야구장 맞춤형 갭 파워와 출루 야구</h3>
+        <p>잠실야구장은 좌우 100m, 중앙 125m로 국내에서 가장 큰 외야를 가지고 있어 홈런이 쉽게 나오지 않는다. LG는 무리하게 큰 타구를 노리기보다 공을 끝까지 보고 볼넷을 골라내는 선구안과 외야 빈곳을 가르는 2루타 생산 능력에 집중했다.</p>
+        <p>특히 출루율이 높은 타자들을 전진 배치해 투수의 투구 수를 늘리고, 단타와 2루타를 묶어 대량 득점을 뽑아내는 빅이닝 설계가 돋보인다.</p>
+      </article>
+      <article class="chapter">
+        <h3>공격적인 주루와 기동력 야구</h3>
+        <p>출루한 주자가 다음 베이스를 적극적으로 노리는 주루 플레이는 상대 배터리와 내야수에게 큰 압박을 준다. 박해민, 신민재, 홍창기 등 주력이 뛰어난 선수들이 1루에서 3루까지 한 번에 이동하거나 도루를 시도해 득점권 상황을 스스로 만들어낸다.</p>
+        <p>단순히 도루 숫자만 늘리는 것이 아니라, 타구 판단과 리드 폭 조절을 통해 단타 하나에도 홈까지 파고드는 주루 센스가 팀 공격의 핵심이다.</p>
+      </article>
+      <article class="chapter">
+        <h3>분업화된 철벽 불펜 시스템</h3>
+        <p>선발 투수가 5~6이닝을 막아주면 경기 후반 3~4이닝은 구위가 뛰어난 불펜 투수들이 1이닝씩 책임지는 '지키는 야구'를 구사한다. 좌완과 우완, 사이드암 투수를 상대 타순에 맞춰 배치해 타자의 타이밍을 빼앗는다.</p>
+        <p>연투 관리와 휴식일 배분을 철저히 지켜 시즌 끝까지 불펜진의 구속과 제구가 떨어지지 않도록 관리한 점도 장기 레이스에서 1위를 지킬 수 있었던 원동력이다.</p>
+      </article>
+      <p class="references"><a href="https://www.koreabaseball.com/Record/Team/Pitcher/Basic1.aspx">KBO 팀 투수 기록</a> · <a href="https://www.koreabaseball.com/Record/Team/Runner/Basic.aspx">KBO 팀 주루 기록</a></p>
+    </section>
+  </main>
+</body>
+</html>
